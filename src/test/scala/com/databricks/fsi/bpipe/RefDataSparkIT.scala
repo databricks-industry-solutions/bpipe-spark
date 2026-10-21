@@ -10,7 +10,7 @@ import java.time.ZonedDateTime
 import java.util.Date
 
 @BPipeEnvironmentTest
-class RefDataSparkIT extends AnyFlatSpec with Matchers with BeforeAndAfterAll {
+class staticMktDataSparkIT extends AnyFlatSpec with Matchers with BeforeAndAfterAll {
 
   val sdf = new SimpleDateFormat("yyyy-MM-dd")
   val aMonthAgo: String = sdf.format(Date.from(ZonedDateTime.now().minusMonths(1).toInstant))
@@ -28,7 +28,7 @@ class RefDataSparkIT extends AnyFlatSpec with Matchers with BeforeAndAfterAll {
     LogManager.getRootLogger()
 
     spark = SparkSession.builder()
-      .appName(BLP_REFDATA)
+      .appName(BLP_staticMktData)
       .master("local[2]")
       .getOrCreate()
 
@@ -43,7 +43,7 @@ class RefDataSparkIT extends AnyFlatSpec with Matchers with BeforeAndAfterAll {
   "ReferenceDataRequest" should "fully processed" in {
     spark
       .read
-      .format("//blp/refdata")
+      .format("//blp/staticMktData")
 
       // B-PIPE connection
       .option("serviceHost", "127.0.0.1")
@@ -68,7 +68,7 @@ class RefDataSparkIT extends AnyFlatSpec with Matchers with BeforeAndAfterAll {
   "HistoricalDataRequest" should "fully processed" in {
     spark
       .read
-      .format("//blp/refdata")
+      .format("//blp/staticMktData")
 
       // B-PIPE connection
       .option("serviceHost", "127.0.0.1")
@@ -102,7 +102,7 @@ class RefDataSparkIT extends AnyFlatSpec with Matchers with BeforeAndAfterAll {
   "IntradayTickRequest" should "fully processed" in {
     spark
       .read
-      .format("//blp/refdata")
+      .format("//blp/staticMktData")
 
       // B-PIPE connection
       .option("serviceHost", "127.0.0.1")
@@ -135,7 +135,7 @@ class RefDataSparkIT extends AnyFlatSpec with Matchers with BeforeAndAfterAll {
   "IntradayTickBarRequest" should "fully processed" in {
     spark
       .read
-      .format("//blp/refdata")
+      .format("//blp/staticMktData")
 
       // B-PIPE connection
       .option("serviceHost", "127.0.0.1")
